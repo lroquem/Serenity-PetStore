@@ -19,6 +19,7 @@ Feature: Obtener User en PetStore
 
   @CP04_User_Error
   Scenario Outline: Intentar obtener un usuario que no existe
+    Given el actor establece el endpoint de usuario
     When el actor obtiene el usuario por username "<username>"
     Then el código de respuesta debe ser 404
 
