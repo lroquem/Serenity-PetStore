@@ -45,7 +45,7 @@ Serenity-PetStore/
 
 ### Clonar repositorio
 ```bash
-git clone URL
+git clone https://github.com/lroquem/Serenity-PetStore.git
 cd Karate-PetStore
 ```
 ### Instalar dependencias:
