@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import questions.ResponseCode;
 import tasks.CreateUser;
+import tasks.EliminarUser;
 import tasks.ModificarUser;
 import tasks.ObtenerUser;
 
@@ -52,5 +53,10 @@ public class UserStepDefinition {
     @When("el actor modifica el usuario con username {string} con los datos {int} {string} {string} {string} {string} {string} {string} {int}")
     public void elActorModificaElUsuarioConUsernameConLosDatos(String user, int id, String username, String firstName, String lastName, String email, String password, String phone, int userStatus) {
         theActorInTheSpotlight().attemptsTo(ModificarUser.fromPage(user, id, username, firstName, lastName, email, password, phone, userStatus));
+    }
+
+    @When("el actor elimina el usuario con username {string}")
+    public void elActorEliminaElUsuarioConUsername(String username) {
+        theActorInTheSpotlight().attemptsTo(EliminarUser.fromPage(username));
     }
 }
