@@ -1,6 +1,7 @@
 package stepDefinitions;
 
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -11,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import questions.ResponseCode;
 import tasks.CreateUser;
+import tasks.ModificarUser;
 import tasks.ObtenerUser;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -45,5 +47,10 @@ public class UserStepDefinition {
     @When("el actor obtiene el usuario por username {string}")
     public void elActorObtieneElUsuarioPorUsername(String username) {
         theActorInTheSpotlight().attemptsTo(ObtenerUser.fromPage(username));
+    }
+
+    @When("el actor modifica el usuario con username {string} con los datos {int} {string} {string} {string} {string} {string} {string} {int}")
+    public void elActorModificaElUsuarioConUsernameConLosDatos(String user, int id, String username, String firstName, String lastName, String email, String password, String phone, int userStatus) {
+        theActorInTheSpotlight().attemptsTo(ModificarUser.fromPage(user, id, username, firstName, lastName, email, password, phone, userStatus));
     }
 }
