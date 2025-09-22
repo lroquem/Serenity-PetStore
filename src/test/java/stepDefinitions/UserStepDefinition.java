@@ -1,11 +1,9 @@
 package stepDefinitions;
 
 import io.cucumber.java.Before;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
@@ -13,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import questions.ResponseCode;
 import tasks.CreateUser;
+import tasks.ObtenerUser;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
@@ -43,4 +42,8 @@ public class UserStepDefinition {
         theActorInTheSpotlight().should(seeThat("", ResponseCode.getStatus(), equalTo(responseCode)));
     }
 
+    @When("el actor obtiene el usuario por username {string}")
+    public void elActorObtieneElUsuarioPorUsername(String username) {
+        theActorInTheSpotlight().attemptsTo(ObtenerUser.fromPage(username));
+    }
 }
