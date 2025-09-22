@@ -34,13 +34,13 @@ public class CreateUser implements Task {
                         .contentType(ContentType.JSON)
                         .header("Accept","application/json")
                         .body("{\"id\":" + id +","
-                                + "\"username\":" + username + ","
-                                + "\"firstName\":" + firstName + ","
-                                + "\"lastName\":" + lastName + ","
-                                + "\"email\":" + email + ","
-                                + "\"password\":" + password + ","
-                                + "\"phone\":" + phone + ","
-                                + "\"userStatus\":" + userStatus + "}")
+                                + "\"username\":\"" + username + "\","
+                                + "\"firstName\":\"" + firstName + "\","
+                                + "\"lastName\":\"" + lastName + "\","
+                                + "\"email\":\"" + email + "\","
+                                + "\"password\":\"" + password + "\","
+                                + "\"phone\":\"" + phone + "\","
+                                + "\"userStatus\":" + userStatus +"}")
                         .log()
                         .all()));
     }
