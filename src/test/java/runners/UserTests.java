@@ -7,6 +7,7 @@ import org.junit.runner.RunWith;
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
     features = "src/test/java/features",
+    glue = "stepDefinitions",
     tags = "@UserAll"
 )
 public class UserTests {}
