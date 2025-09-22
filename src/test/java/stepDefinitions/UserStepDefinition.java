@@ -11,6 +11,7 @@ import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import questions.ResponseCode;
 import tasks.CreateUser;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -24,18 +25,18 @@ public class UserStepDefinition {
     @Before
     public void setTheStage() {
         OnStage.setTheStage(new OnlineCast());
+        OnStage.theActorCalled("actor");
     }
 
     @Given("el actor establece el endpoint de usuario")
-    public void elActorEstableceElEndpointDeUsuario(Actor actor) {
-        actor.whoCan(CallAnApi.at("https://petstore.swagger.io/v2/"));
+    public void elActorEstableceElEndpointDeUsuario() {
+        theActorInTheSpotlight().whoCan(CallAnApi.at("https://petstore.swagger.io/v2"));
     }
 
     @When("el actor crea un usuario con {int} {string} {string} {string} {string} {string} {string} {int}")
     public void elActorCreaUnUsuarioCon(int id, String username, String firstName, String lastName, String email, String password, String phone, int userStatus) {
         theActorInTheSpotlight().attemptsTo(CreateUser.fromPage(id, username, firstName, lastName, email, password, phone, userStatus));
     }
-
 
     @Then("el código de respuesta debe ser {int}")
     public void elCódigoDeRespuestaDebeSer(int responseCode) {
